@@ -212,7 +212,7 @@ function DetailBlock({ title, children, wide = false }: { title: string; childre
   return <section className={`min-w-0 rounded-xl border border-line bg-surface p-5 ${wide ? 'sm:col-span-2' : ''}`}><h2 className="mb-2 text-lg font-semibold">{title}</h2><div className="space-y-2 text-base leading-relaxed text-muted">{children}</div></section>
 }
 
-const siteTitle = 'Junal Chowdhury Gomez — Portafolio'
+const siteTitle = 'Junal Chowdhury Gomez - Portafolio'
 
 export default function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -236,7 +236,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = project ? `${project.title} — ${siteTitle}` : siteTitle
+    document.title = project ? `${project.title} - ${siteTitle}` : siteTitle
     if (isProject) {
       const architecture = project && subsection === 'arquitectura' ? document.getElementById('arquitectura') : null
       if (architecture) {
