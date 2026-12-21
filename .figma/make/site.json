@@ -1,0 +1,10 @@
+{
+  "description": "Un portafolio profesional para un estudiante de Ciencias de la Computación que presenta proyectos, habilidades, estudios y contacto con evidencia clara y accesible.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

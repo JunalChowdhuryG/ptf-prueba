@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-base: #0d1117;
+  --color-surface: #161b22;
+  --color-line: #30363d;
+  --color-copy: #e6edf3;
+  --color-muted: #a6b0bd;
+  --color-accent: #79c0ff;
+  --color-accent-hover: #a5d6ff;
+  --color-accent-tint: #12253b;
+  --color-accent-line: #284c75;
+  --color-success: #7ee787;
+  --color-success-tint: #11251b;
+  --color-success-line: #275438;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-base font-sans text-copy;
+    color-scheme: dark;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

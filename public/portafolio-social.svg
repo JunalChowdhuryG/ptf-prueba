@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0d1117"/>
+  <rect x="46" y="46" width="1108" height="538" rx="24" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <path d="M860 219h208M860 315h208M860 411h208M912 171v288M1016 171v288" stroke="#284c75" stroke-width="2"/>
+  <path d="m935 280-34 35 34 35m60-70 34 35-34 35m-18-83-26 96" fill="none" stroke="#79c0ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="DejaVu Sans">
+    <text x="110" y="164" fill="#79c0ff" font-size="24" letter-spacing="3">01 / PORTAFOLIO TÉCNICO</text>
+    <text x="110" y="273" fill="#e6edf3" font-size="62" font-weight="bold">Junal Chowdhury</text>
+    <text x="110" y="351" fill="#79c0ff" font-size="62" font-weight="bold">Gomez.</text>
+    <text x="113" y="432" fill="#e6edf3" font-size="27">Ciencias de la Computación · UNI</text>
+    <text x="113" y="480" fill="#a6b0bd" font-size="24">Sistemas distribuidos · DataOps</text>
+  </g>
+</svg>
