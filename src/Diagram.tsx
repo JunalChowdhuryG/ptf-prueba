@@ -74,16 +74,16 @@ export default function Diagram({ project }: { project: Project }) {
       </div>}
     </div>
     <figure>
-      {image && !failed ? <div role="region" aria-label={`Área desplazable del diagrama de ${project.title}`} tabIndex={0} className="max-h-[min(65vh,620px)] overflow-auto bg-base p-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:p-5">
+      {image && !failed ? <div role="region" aria-label={`Área desplazable del diagrama de ${project.title}`} tabIndex={0} className="max-h-[min(65vh,620px)] overflow-auto bg-canvas p-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:p-5">
         <div className="grid min-w-full justify-items-center" style={scale ? { width: image.width * scale } : undefined}>
           <img src={image.url} width={Math.ceil(image.width * (scale || 1))} height={Math.ceil(image.height * (scale || 1))} style={scale ? undefined : { width: `min(100%, ${image.width}px, calc((min(65vh, 620px) - 40px) * ${image.width / image.height}))` }} className={`block h-auto ${scale ? 'max-w-none' : 'max-w-full'}`} alt={`Diagrama de arquitectura de ${project.title}`} onError={() => setFailed(true)}/>
         </div>
-      </div> : <p role="status" className="grid min-h-32 place-items-center bg-base p-5 text-center text-sm text-muted">{failed ? 'No se pudo mostrar el diagrama. Puedes consultar la descripción y el código Mermaid debajo.' : 'Cargando diagrama…'}</p>}
+      </div> : <p role="status" className="grid min-h-32 place-items-center bg-canvas p-5 text-center text-sm text-muted">{failed ? 'No se pudo mostrar el diagrama. Puedes consultar la descripción y el código Mermaid debajo.' : 'Cargando diagrama…'}</p>}
       <figcaption className="border-t border-line px-4 py-4 text-sm leading-relaxed text-muted sm:px-5">{summary}</figcaption>
     </figure>
     <details className="border-t border-line">
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-4 text-sm font-semibold text-accent before:content-['›'] open:before:rotate-90 focus-visible:-outline-offset-2 sm:px-5">Ver código Mermaid</summary>
-      <pre tabIndex={0} aria-label="Código Mermaid" className="mx-4 mb-4 overflow-auto rounded-lg border border-line bg-base p-4 text-sm text-copy sm:mx-5"><code>{source}</code></pre>
+      <pre tabIndex={0} aria-label="Código Mermaid" className="mx-4 mb-4 overflow-auto rounded-lg border border-line bg-canvas p-4 text-sm text-copy sm:mx-5"><code>{source}</code></pre>
     </details>
   </section>
 }

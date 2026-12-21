@@ -13,14 +13,13 @@ export type Project = {
   role: string
   limitations: string
   next: string
-  requirements: string
   setup: string
-  links: { repository: string; readme: string; demo?: string; ci: string; benchmarks: string; adr: string; adrTitle: string }
+  links: { repository: string; readme: string; demo: string; ci: string; benchmarks: string; adr: string; adrTitle: string }
   checks: { cleanCheckout: boolean; passingCI: boolean; measured: boolean; limitations: boolean; visual: boolean }
 }
 
 const chronos = 'https://github.com/JunalChowdhuryG/Chronos-Stream'
-const stream = 'https://github.com/JunalChowdhuryG/PTF-Stream-Forge'
+const stream = 'https://github.com/JunalChowdhuryG/Stream-Forge'
 
 export const projects: Project[] = [
   {
@@ -41,7 +40,7 @@ export const projects: Project[] = [
     },
     tags: ['Java', 'Spring Boot', 'Redis', 'Kafka', 'RabbitMQ', 'Docker', 'Prometheus'],
     diagram: {
-      summary: 'Los productores escriben en orders-raw (Kafka o RabbitMQ). El sidecar pasa cada evento al motor, que consulta y actualiza Redis. En Kafka, los duplicados se envían a orders-raw.duplicates y los únicos a orders-raw.processed (en RabbitMQ, a las colas orders-duplicates y orders-processed); desde ahí llegan a la lógica de negocio.',
+      summary: 'Los productores escriben en orders-raw (Kafka o RabbitMQ). El sidecar pasa cada evento al motor, que consulta y actualiza Redis. Los duplicados se envían a orders-raw.duplicates; los mensajes únicos se publican en orders-raw.processed y llegan a la lógica de negocio.',
       source: `flowchart LR
     P["Productores"] --> K["Kafka / RabbitMQ<br/>orders-raw"]
     K --> S["Sidecar Chronos-Stream"]
@@ -54,8 +53,7 @@ export const projects: Project[] = [
     role: 'Autor del proyecto: Junal Chowdhury.',
     limitations: 'El modo degradado guarda estado por instancia. El reenvío no es transaccional y el benchmark no mide los brokers.',
     next: 'Medir el trayecto completo con Kafka y esperar la confirmación de envío antes de confirmar el offset.',
-    requirements: 'Java 21, Maven 3.9+ y Docker.',
-    setup: `git clone ${chronos}.git\ncd Chronos-Stream\ndocker compose -f docker/docker-compose.yml up -d\nmvn install -DskipTests\nmvn spring-boot:run -pl chronosstream-sidecar`,
+    setup: `git clone ${chronos}.git\ncd Chronos-Stream\ndocker compose -f docker/docker-compose.yml up -d\nmvn spring-boot:run -pl chronosstream-sidecar`,
     links: {
       repository: chronos, readme: `${chronos}#readme`, demo: 'https://junalchowdhuryg.github.io/Chronos-Stream/',
       ci: `${chronos}/actions/workflows/ci.yml`, benchmarks: `${chronos}#6-benchmarks`,
@@ -76,8 +74,8 @@ export const projects: Project[] = [
       value: '1,1 M', unit: 'filas/s',
       context: 'CSV → CSV · 100 000 filas · checkpoints en memoria',
       environment: 'Windows 11 · Core i5-12500H · 16 GB RAM · Java 21 · sin Docker',
-      method: 'Mediana de cinco corridas completas del benchmark incluido. Usa el conector CSV y checkpoints en memoria; mide el motor, no PostgreSQL ni Kafka.',
-      results: 'Para 100 000 filas, el rango fue de 1,02 a 1,22 millones de filas/s. Al reanudar tras un fallo en una de ocho ramas, se omitieron 14 de 16 pasos y la reanudación tardó 51 ms frente a 327 ms desde cero (una corrida del benchmark, con mediana interna de cinco).',
+      method: 'Mediana de cuatro corridas completas del benchmark incluido. Usa el conector CSV y checkpoints en memoria; mide el motor, no PostgreSQL ni Kafka.',
+      results: 'Para 100 000 filas, el rango fue de 1,02 a 1,22 millones de filas/s. Al reanudar tras un fallo en una de ocho ramas, se omitieron 14 de 16 pasos.',
     },
     tags: ['Java', 'Spring Boot', 'PostgreSQL', 'Kafka', 'Docker', 'Prometheus'],
     diagram: {
@@ -97,10 +95,9 @@ export const projects: Project[] = [
     role: 'Autor del proyecto: Junal Chowdhury.',
     limitations: 'Los lotes se cargan enteros en memoria. Los checkpoints no guardan resultados intermedios y la API no incluye autenticación.',
     next: 'Procesar datos por lotes, persistir salidas intermedias y medir los conectores de PostgreSQL y Kafka.',
-    requirements: 'Java 21, Maven 3.9+ y Docker.',
-    setup: `git clone ${stream}.git\ncd PTF-Stream-Forge\ndocker compose -f docker/docker-compose.yml up -d\nmvn install -DskipTests\nmvn spring-boot:run -pl streamforge-engine`,
+    setup: `git clone ${stream}.git\ncd Stream-Forge\ndocker compose -f docker/docker-compose.yml up -d\nmvn install -DskipTests\nmvn spring-boot:run -pl streamforge-engine`,
     links: {
-      repository: stream, readme: `${stream}#readme`, demo: 'https://junalchowdhuryg.github.io/PTF-Stream-Forge/',
+      repository: stream, readme: `${stream}#readme`, demo: 'https://junalchowdhuryg.github.io/Stream-Forge/',
       ci: `${stream}/actions/workflows/ci.yml`, benchmarks: `${stream}#7-benchmarks`,
       adr: `${stream}/blob/HEAD/docs/adr/ADR-01-dag-vs-secuencial.md`, adrTitle: 'DAG frente a ejecución secuencial',
     },

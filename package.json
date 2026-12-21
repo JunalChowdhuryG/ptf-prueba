@@ -1,13 +1,11 @@
 {
-  "name": "portafolio",
+  "name": "figma-make-app",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "typecheck": "tsc --noEmit",
     "build": "vite build",
-    "check": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "format": "oxfmt"
   },

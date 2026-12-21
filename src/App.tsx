@@ -9,9 +9,6 @@ const profile = {
   linkedin: 'https://www.linkedin.com/in/junal-chowdhury-g/',
   certificate: 'https://app.aluracursos.com/program/certificate/9824475c-66b1-40d3-bddd-3ca67990e750',
   cv: `${import.meta.env.BASE_URL}CV_Junal_Chowdhury_Gomez.pdf`,
-  // Completa estos dos campos cuando los confirmes; mientras esten vacios no se muestran.
-  languages: '',
-  availability: '',
 }
 
 const paths = {
@@ -36,7 +33,7 @@ function Icon({ name, size = 'size-5' }: { name: keyof typeof paths; size?: stri
 
 const wrap = 'mx-auto w-full max-w-[1360px] px-5 sm:px-9 lg:px-14'
 const outline = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-copy transition-colors hover:border-accent hover:text-accent'
-const primary = 'inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-accent px-4 text-sm font-bold text-base transition-colors hover:bg-accent-hover'
+const primary = 'inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-accent px-4 text-sm font-bold text-canvas transition-colors hover:bg-accent-hover'
 
 function SectionHeading({ number, label, title }: { number: string; label: string; title: string }) {
   return <div>
@@ -68,7 +65,7 @@ function Hero({ cvReady }: { cvReady: boolean }) {
       <h1 id="hero-title" className="mt-5 max-w-[12ch] text-[clamp(2.8rem,6vw,5.25rem)] leading-[.99] font-semibold tracking-[-.065em]">Junal Chowdhury <span className="text-accent">Gomez<span aria-hidden="true">.</span></span></h1>
       <p className="mt-5 text-lg font-medium sm:text-xl">Estudiante de Ciencias de la Computación · UNI</p>
       <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-muted">Me enfoco en ingeniería de software, sistemas distribuidos y DataOps. Construyo sistemas con resultados medidos y limitaciones documentadas.</p>
-      <p className="mt-4 flex items-center gap-2 text-sm text-muted"><Icon name="pin" size="size-4"/> Lima, Perú{profile.availability && <><span aria-hidden="true" className="text-accent">·</span> {profile.availability}</>}</p>
+      <p className="mt-4 flex items-center gap-2 text-sm text-muted"><Icon name="pin" size="size-4"/> Lima, Perú <span aria-hidden="true" className="text-accent">·</span> Disponibilidad a consultar</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <a className={primary} href="#proyectos">Ver proyectos <Icon name="arrow" size="size-4"/></a>
         <a className={outline} href="#contacto">Conversemos <Icon name="external" size="size-4"/></a>
@@ -82,8 +79,8 @@ function Hero({ cvReady }: { cvReady: boolean }) {
       <dl className="divide-y divide-line px-5 sm:px-6">
         <Fact icon="school" label="Estudios">Ciencias de la Computación · UNI <span className="text-muted font-normal">(en curso)</span></Fact>
         <Fact icon="award" label="Certificación"><a href={profile.certificate} className="inline-flex min-h-11 -my-2.5 items-center gap-1 underline decoration-accent-line underline-offset-4 hover:text-accent">Oracle Next Education G7 <Icon name="external" size="size-4"/></a></Fact>
-        {profile.languages && <Fact icon="language" label="Idiomas">{profile.languages}</Fact>}
-        {cvReady && <Fact icon="file" label="Currículum"><a className="inline-flex min-h-11 -my-2.5 items-center gap-1 underline underline-offset-4 hover:text-accent" href={profile.cv}>Abrir CV en PDF <Icon name="external" size="size-4"/></a></Fact>}
+        <Fact icon="language" label="Idiomas">Por confirmar</Fact>
+        <Fact icon="file" label="Currículum">{cvReady ? <a className="inline-flex min-h-11 -my-2.5 items-center gap-1 underline underline-offset-4 hover:text-accent" href={profile.cv}>Abrir CV en PDF <Icon name="external" size="size-4"/></a> : 'PDF aún no adjunto'}</Fact>
       </dl>
       <div className="border-t border-line px-5 py-4 sm:px-6"><SocialLinks/></div>
     </aside>
@@ -92,9 +89,9 @@ function Hero({ cvReady }: { cvReady: boolean }) {
 
 function ProjectCard({ project }: { project: Project }) {
   return <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface">
-    <a href={`#proyecto/${project.slug}/arquitectura`} aria-label={`Ver diagrama de ${project.title}`} className="group flex min-h-[104px] items-center gap-3 border-b border-line bg-base bg-[radial-gradient(var(--color-line)_1px,transparent_1px)] bg-size-[16px_16px] px-5 py-4 focus-visible:-outline-offset-2 sm:gap-4 sm:px-6">
+    <a href={`#proyecto/${project.slug}/arquitectura`} aria-label={`Ver diagrama de ${project.title}`} className="group flex min-h-[104px] items-center gap-3 border-b border-line bg-canvas bg-[radial-gradient(var(--color-line)_1px,transparent_1px)] bg-size-[16px_16px] px-5 py-4 focus-visible:-outline-offset-2 sm:gap-4 sm:px-6">
       <span className="grid size-12 shrink-0 place-items-center rounded-lg border border-accent-line bg-accent-tint text-accent"><Icon name="graph" size="size-6"/></span>
-      <span className="min-w-0 rounded-md bg-base px-2 py-1">
+      <span className="min-w-0 rounded-md bg-canvas px-2 py-1">
         <span className="block font-mono text-xs tracking-widest text-muted uppercase">Mermaid</span>
         <span className="block text-base font-semibold text-copy group-hover:text-accent">Ver diagrama de arquitectura</span>
       </span>
@@ -112,7 +109,7 @@ function ProjectCard({ project }: { project: Project }) {
         <p className="mt-1 text-sm text-muted">{project.metric.context}</p>
         <p className="mt-1 text-sm text-muted">{project.metric.environment}</p>
       </div>
-      <ul aria-label={`Tecnologías de ${project.title}`} className="mt-5 mb-4 flex flex-wrap gap-1.5">{project.tags.map(tag => <li key={tag} className="rounded-md border border-line bg-base px-2 py-1 text-xs text-copy">{tag}</li>)}</ul>
+      <ul aria-label={`Tecnologías de ${project.title}`} className="mt-5 mb-4 flex flex-wrap gap-1.5">{project.tags.map(tag => <li key={tag} className="rounded-md border border-line bg-canvas px-2 py-1 text-xs text-copy">{tag}</li>)}</ul>
       <a className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-accent hover:underline" href={`#proyecto/${project.slug}`}>Ver caso de estudio <Icon name="arrow" size="size-4"/><span className="sr-only"> de {project.title}</span></a>
     </div>
   </article>
@@ -149,7 +146,7 @@ function Skills() {
     <SectionHeading number="02" label="Tecnologías" title="Habilidades en práctica"/>
     <div className="mt-6 grid gap-4 sm:grid-cols-3">
       {skills.map(group => <div key={group.name} className="min-w-0 rounded-xl border border-line bg-surface p-5">
-        <h3 className="text-base font-semibold">{group.name}</h3>
+        <h3 className="text-base font-semibold text-white">{group.name}</h3>
         <div className="mt-3 flex flex-wrap gap-2">{group.tags.map(tag => {
           const project = publicProjects.find(item => item.tags.includes(tag))
           return project && <a key={tag} className={`${outline} px-3`} href={`#proyecto/${project.slug}`} aria-label={`${tag} en ${project.title}`}>{tag}<Icon name="external" size="size-4"/></a>
@@ -164,7 +161,7 @@ function Evidence() {
     <SectionHeading number="03" label="Evidencia técnica" title="Cómo trabajo"/>
     <div className="mt-6 divide-y divide-line rounded-xl border border-line bg-surface px-5 sm:px-6">
       {publicProjects.slice(0, 4).map(project => <div className="flex flex-wrap items-center justify-between gap-x-5 py-3" key={project.slug}>
-        <h3 className="text-base font-semibold">{project.title}</h3>
+        <h3 className="text-base font-semibold text-white">{project.title}</h3>
         <div className="flex flex-wrap gap-x-5 text-sm text-accent">
           {[[project.links.ci, 'Pruebas en CI'], [project.links.readme, 'README'], [project.links.adr, 'Decisión de arquitectura']].map(([href, label]) => <a key={label} className="inline-flex min-h-11 items-center gap-1 hover:underline" href={href} aria-label={`${label} de ${project.title}`}>{label} <Icon name="external" size="size-4"/></a>)}
         </div>
@@ -195,7 +192,7 @@ function Detail({ project }: { project: Project }) {
     <h1 id="project-title" tabIndex={-1} className="mt-2 text-4xl font-semibold tracking-tight sm:text-6xl">{project.title}</h1>
     <p className="mt-3 text-lg text-muted">{project.problem}</p>
     <p className="mt-2 text-sm text-muted">{project.role} {project.date ? <time dateTime={project.date}>{new Intl.DateTimeFormat('es-PE', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(project.date))}</time> : 'Período por confirmar.'}</p>
-    <div className="my-6 flex flex-wrap gap-2">{([[project.links.demo, 'Ver demo'], [project.links.repository, 'Repositorio'], [project.links.readme, 'README'], [project.links.ci, 'Ver CI']] as [string | undefined, string][]).filter(([href]) => href).map(([href, label], index) => <a key={label} href={href} className={index === 0 ? primary : outline}>{label} <Icon name="external" size="size-4"/></a>)}</div>
+    <div className="my-6 flex flex-wrap gap-2">{[[project.links.demo, 'Ver demo'], [project.links.repository, 'Repositorio'], [project.links.readme, 'README'], [project.links.ci, 'Ver CI']].map(([href, label], index) => <a key={label} href={href} className={index === 0 ? primary : outline}>{label} <Icon name="external" size="size-4"/></a>)}</div>
     <Diagram key={project.slug} project={project}/>
     <div className="mt-7 grid gap-4 sm:grid-cols-2">
       <DetailBlock title="Problema y solución"><p>{project.solution}</p></DetailBlock>
@@ -206,7 +203,7 @@ function Detail({ project }: { project: Project }) {
         <a className="inline-flex min-h-11 items-center gap-1 text-accent hover:underline" href={project.links.benchmarks}>Ver benchmark en el README <Icon name="external" size="size-4"/></a>
       </DetailBlock>
       <DetailBlock title="Limitaciones y próximos pasos" wide><p>{project.limitations}</p><p><strong className="text-copy">Siguiente paso:</strong> {project.next}</p></DetailBlock>
-      <DetailBlock title="Cómo ejecutarlo" wide><p>Requisitos: {project.requirements}</p><pre tabIndex={0} aria-label="Comandos de inicio" className="overflow-auto rounded-lg border border-line bg-base p-4 text-sm text-copy"><code>{project.setup}</code></pre></DetailBlock>
+      <DetailBlock title="Cómo ejecutarlo" wide><p>Requisitos: Java 21, Maven 3.9+ y Docker.</p><pre tabIndex={0} aria-label="Comandos de inicio" className="overflow-auto rounded-lg border border-line bg-canvas p-4 text-sm text-copy"><code>{project.setup}</code></pre></DetailBlock>
     </div>
   </article>
 }
@@ -235,8 +232,6 @@ export default function App() {
     fetch(profile.cv, { method: 'HEAD', signal: controller.signal })
       .then(response => setCvReady(response.ok && /application\/pdf/i.test(response.headers.get('content-type') ?? '')))
       .catch(() => {})
-    const shareImage = document.querySelector<HTMLMetaElement>('meta[property="og:image"]')
-    if (shareImage) shareImage.content = new URL(shareImage.content, window.location.href).href
     return () => controller.abort()
   }, [])
 
@@ -259,8 +254,8 @@ export default function App() {
   }, [hash, isProject, project, subsection])
 
   return <>
-    <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-lg focus:bg-accent focus:p-3 focus:text-base">Saltar al contenido</a>
-    <header className="border-b border-line bg-base">
+    <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-lg focus:bg-accent focus:p-3 focus:text-canvas">Saltar al contenido</a>
+    <header className="border-b border-line bg-canvas">
       <div className={`${wrap} flex min-h-[72px] flex-wrap items-center justify-between gap-x-4 py-2`}>
         <a href="#inicio" className="inline-flex min-h-11 items-center gap-2.5 font-mono text-sm font-semibold" aria-label={`${profile.name}, inicio`}><span className="grid size-9 place-items-center rounded-lg border border-accent-line bg-accent-tint text-accent"><Icon name="code" size="size-[18px]"/></span> junal<span className="-ml-2.5 text-accent">.dev</span></a>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-x-4 sm:gap-x-7">

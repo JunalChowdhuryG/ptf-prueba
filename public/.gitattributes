@@ -1,0 +1,3 @@
+# These small public assets must work on deployments that do not hydrate LFS.
+favicon.png -filter -diff -merge -text
+portafolio-preview.png -filter -diff -merge -text

@@ -15,5 +15,5 @@ El enlace `/#proyecto/tu-slug/arquitectura` lleva directamente al diagrama. Los 
 ## CV y publicación
 
 - Coloca el PDF de una página `CV_Junal_Chowdhury_Gomez.pdf` en `public/`. Los enlaces aparecen si el servidor devuelve el archivo con `Content-Type: application/pdf`.
-- Para publicar, configura `og:image` en `index.html` con la URL absoluta de `portafolio-social.png` de tu dominio. Los rastreadores sociales pueden leer los metadatos sin ejecutar JavaScript.
+- Para publicar en GitHub Pages bajo `/ptf-prueba/`, genera `dist/` con `pnpm build --base=/ptf-prueba/`. `og:image` y `twitter:image` ya apuntan a `portafolio-preview.png` con una URL absoluta. Si cambia el dominio o la ruta, actualiza las URLs de `index.html`. La imagen se guarda fuera de Git LFS para que Pages sirva el PNG y no su puntero.
 - Confirma fechas, idiomas y disponibilidad antes de publicar. El sitio no presupone niveles de idioma ni una fecha que no hayas indicado.
